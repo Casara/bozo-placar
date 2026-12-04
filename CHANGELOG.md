@@ -7,6 +7,13 @@ the versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- The setup screen offers to install the app: a button that opens the
+  browser's install dialog where it supports one (Chrome, Edge), and
+  instructions on iPhone and iPad, where Safari never asks. Hidden once
+  installed.
+
 ## [0.1.0] - 2026-12-04
 
 Initial version.

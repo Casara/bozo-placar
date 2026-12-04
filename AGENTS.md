@@ -93,7 +93,14 @@ This is the counterpart of `go-arch-lint` in the Go projects.
   No Redux (one `useState` holds the game), no router (three screens), no
   drag-and-drop library (see below), no component library.
 - **TypeScript is pinned to `~6.0`**: typescript-eslint does not yet
-  support TypeScript 7. Lift the pin when it does.
+  support TypeScript 7. Lift the pin when it does, together with the
+  matching `ignore` entry in `.github/dependabot.yml`. `@types/node` majors
+  are ignored there too: they follow the Node version in `.tool-versions`.
+- **Known `npm audit` findings are build-time only**: `glob`/`minimatch`
+  under `vite-plugin-pwa → workbox-build`, which only read this project's
+  own build output. Nothing from that chain ships in `dist/`. The "fix"
+  npm suggests is a downgrade to `vite-plugin-pwa` 1.x; wait for a
+  `workbox-build` release instead.
 - **Drag-and-drop uses pointer events**, not the HTML5 drag-and-drop API,
   which does not fire on touch screens. The up/down buttons and arrow keys
   on the handle are the accessible alternative.
@@ -109,6 +116,12 @@ This is the counterpart of `go-arch-lint` in the Go projects.
   points; the others are ranked from second place on.
 - **"Pedir baixo"** affects how dice are read, not how points are recorded,
   so it is only explained on the rules screen.
+- **The app offers its own installation** on the setup screen
+  (`useInstallPrompt`): browsers decide by themselves whether to suggest a
+  PWA, and Safari never does. Chromium's `beforeinstallprompt` is caught at
+  module load (it can fire before React mounts) and its mini-infobar is
+  suppressed in favor of the app's button; iOS gets Share → Add to Home
+  Screen instructions; nothing shows in standalone mode.
 - **Screen Wake Lock** keeps the phone awake during a game, where supported.
 - **The service worker auto-updates.** A new version may reload the page;
   the game is saved after every move, so only an in-progress selection is

@@ -27,7 +27,9 @@ Read this in [English](README.md).
   regras e a folha de pontuação em PDF para imprimir.
 - Tema claro, escuro ou do sistema.
 - Instalável como aplicativo (PWA), funciona offline e mantém a tela ligada
-  durante a partida.
+  durante a partida. A tela de configuração oferece a instalação: um botão
+  no Android e no computador, instruções no iPhone (Compartilhar →
+  Adicionar à Tela de Início).
 
 ## Telas
 

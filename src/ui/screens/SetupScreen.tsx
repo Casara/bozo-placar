@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 
 import { DEFAULT_RULES, type GameConfig, type Mode } from '../../domain/index.ts';
 import type { LastSetup } from '../../storage/persistence.ts';
+import { InstallHint } from '../components/InstallHint.tsx';
 import { PlayerList, type PlayerEntry } from '../components/PlayerList.tsx';
 
 interface SetupScreenProps {
@@ -100,6 +101,8 @@ export function SetupScreen({ lastSetup, persistent, onStart }: SetupScreenProps
             ? 'A partida fica salva só neste navegador, neste aparelho: não aparece em outro celular ou computador.'
             : 'Este navegador não permite salvar dados: se a página for fechada, a partida se perde.'}
         </p>
+
+        <InstallHint />
       </form>
     </main>
   );

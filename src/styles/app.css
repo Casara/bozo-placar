@@ -437,6 +437,27 @@ button:disabled {
   color: var(--color-text-muted);
 }
 
+.install-hint {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+  font-size: 0.9rem;
+}
+
+.install-hint p {
+  margin: 0;
+}
+
+.install-hint .icon {
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.15em;
+}
+
 /* ---------- Boot (saved game found) ---------- */
 
 .boot {

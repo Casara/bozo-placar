@@ -116,6 +116,13 @@ export const TrophyIcon = () => (
   </Icon>
 );
 
+export const ShareIcon = () => (
+  <Icon>
+    <path d="M12 15V3M8 7l4-4 4 4" />
+    <path d="M6 11H5v10h14V11h-1" />
+  </Icon>
+);
+
 export const DownloadIcon = () => (
   <Icon>
     <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />

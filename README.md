@@ -29,7 +29,8 @@ Leia isto em [português (Brasil)](README.pt-BR.md).
   the printable rules and score sheet as a PDF.
 - Light, dark and system themes.
 - Installable as an app (PWA), works offline, keeps the screen on during a
-  game.
+  game. The setup screen offers the installation: a button on Android and
+  computers, instructions on iPhone (Share → Add to Home Screen).
 
 ## Screenshots
 
