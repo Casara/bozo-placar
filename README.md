@@ -54,22 +54,57 @@ invented. If a game ends on a Bozó de boca (optional rule), that player is
 
 ## Screenshots
 
-On a phone: setup, a move being recorded (three taps: category, number of
-dice, confirm) and the final ranking.
+Every screen of the app, retaken from the code by `make screenshots`.
 
-| Setup | Game | Result |
+### Setup
+
+Game mode, the optional "Bozó de boca wins on the spot" rule and the players
+in turn order (drag, arrows or the up/down buttons to reorder).
+
+| Phone | Phone, dark theme |
+| :---: | :---: |
+| <img src="docs/screenshots/setup-mobile.png" width="240" alt="Setup screen: game mode and players in turn order"> | <img src="docs/screenshots/setup-mobile-dark.png" width="240" alt="Setup screen in the dark theme"> |
+
+<img src="docs/screenshots/setup-desktop.png" alt="Setup screen on a computer">
+
+### Game
+
+A move in three taps: category, option (the points are shown first),
+confirm. In De Boca mode a combination offers a plain and a "de boca"
+option.
+
+| Face category | Combination, De Boca | Dark theme |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/setup-mobile.png" width="240" alt="Setup screen: game mode and players in turn order"> | <img src="docs/screenshots/game-mobile.png" width="240" alt="Game screen on a phone: current player, category F6 and 3 dice selected, confirm button"> | <img src="docs/screenshots/result-mobile.png" width="240" alt="Result screen: a card per player with a bar split into face and combination points"> |
+| <img src="docs/screenshots/game-mobile.png" width="240" alt="Game screen on a phone: current player, category F6 and 3 dice selected, confirm button"> | <img src="docs/screenshots/game-mobile-boca.png" width="240" alt="Category F selected in De Boca mode: plain for 20 points or de boca for 25"> | <img src="docs/screenshots/game-mobile-dark.png" width="240" alt="Game screen in the dark theme"> |
 
 On a tablet or computer, the full sheet sits next to the move panel:
 
-![Game screen on a computer: the score sheet with players as rows and the move panel beside it](docs/screenshots/game-desktop.png)
+<img src="docs/screenshots/game-desktop.png"
+  alt="Game screen on a computer: the score sheet with players as rows and the move panel beside it">
 
-Dark theme, and the rules screen:
+<img src="docs/screenshots/game-desktop-dark.png" alt="Game screen on a computer in the dark theme">
 
-| Dark theme | Rules |
-| :---: | :---: |
-| <img src="docs/screenshots/game-desktop-dark.png" alt="Game screen in the dark theme"> | <img src="docs/screenshots/rules-desktop.png" alt="Rules screen with the scoring table"> |
+### Result
+
+A card per player, with a bar split into face and combination points. Ties
+share a place; a Bozó de boca win ranks first whatever the points.
+"Compartilhar resultado" sends the ranking as text.
+
+| Result | Dark theme | Tie | Bozó de boca |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/result-mobile.png" width="190" alt="Result screen: a card per player with a bar split into face and combination points"> | <img src="docs/screenshots/result-mobile-dark.png" width="190" alt="Result screen in the dark theme"> | <img src="docs/screenshots/result-tie-mobile.png" width="190" alt="Result with two players tied for first and the next one in third"> | <img src="docs/screenshots/result-instant-mobile.png" width="190" alt="Result of a game won on the spot with a Bozó de boca"> |
+
+On a computer, where there is no share sheet, sharing copies the text:
+
+<img src="docs/screenshots/result-desktop.png" alt="Result screen on a computer, with the message Resultado copiado">
+
+### Rules, saved games, confirmations
+
+| Rules | Saved game | Unreadable save | Discarding a game |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/rules-mobile.png" width="190" alt="Rules screen on a phone"> | <img src="docs/screenshots/resume-mobile.png" width="190" alt="Startup with a saved game: continue it or discard it"> | <img src="docs/screenshots/invalid-save-mobile.png" width="190" alt="Startup with a saved game that could not be read, offering to discard it"> | <img src="docs/screenshots/discard-mobile.png" width="190" alt="Confirmation before discarding the current game, in the dark theme"> |
+
+<img src="docs/screenshots/rules-desktop.png" alt="Rules screen on a computer, with the scoring table">
 
 ## Your data stays on the device
 

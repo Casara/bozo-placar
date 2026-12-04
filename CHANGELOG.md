@@ -29,6 +29,10 @@ the versioning follows [Semantic Versioning](https://semver.org/).
   social network shows the app's name, a score sheet and what it offers.
 - `design/bozo-placar.figcraft`, every screen in both themes, rebuilt from
   the code by `make design`.
+- The READMEs show every screen: setup, game (face and De Boca moves),
+  result (with a tie and a Bozó de boca win), rules, a saved game, an
+  unreadable save and the discard confirmation, in both themes, on a phone
+  and a computer.
 - The setup screen offers to install the app: a button that opens the
   browser's install dialog where it supports one (Chrome, Edge), and
   instructions on iPhone and iPad, where Safari never asks. Hidden once

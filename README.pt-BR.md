@@ -53,23 +53,61 @@ jogador fica em 1º e os demais contam a partir do 2º.
 
 ## Telas
 
-No celular: configuração, uma jogada sendo registrada (três toques: casa,
-quantidade de dados, confirmar) e o ranking final.
+Todas as telas do aplicativo, refeitas a partir do código pelo
+`make screenshots`.
 
-| Configuração | Partida | Resultado |
+### Configuração
+
+Modo de jogo, a regra opcional "Bozó de boca vence na hora" e os jogadores
+na ordem em que jogam (arrastar, setas ou os botões para reordenar).
+
+| Celular | Celular, tema escuro |
+| :---: | :---: |
+| <img src="docs/screenshots/setup-mobile.png" width="240" alt="Tela de configuração: modo de jogo e jogadores na ordem"> | <img src="docs/screenshots/setup-mobile-dark.png" width="240" alt="Tela de configuração no tema escuro"> |
+
+<img src="docs/screenshots/setup-desktop.png" alt="Tela de configuração no computador">
+
+### Partida
+
+Uma jogada em três toques: casa, opção (os pontos aparecem antes) e
+confirmar. No modo De Boca, uma combinação oferece a opção fora de boca e a
+de boca.
+
+| Casa de face | Combinação, De Boca | Tema escuro |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/setup-mobile.png" width="240" alt="Tela de configuração: modo de jogo e jogadores na ordem"> | <img src="docs/screenshots/game-mobile.png" width="240" alt="Tela da partida no celular: jogador da vez, casa F6 e 3 dados selecionados, botão confirmar"> | <img src="docs/screenshots/result-mobile.png" width="240" alt="Tela de resultado: um cartão por jogador com uma barra dividida entre pontos de faces e de combinações"> |
+| <img src="docs/screenshots/game-mobile.png" width="240" alt="Tela da partida no celular: jogador da vez, casa F6 e 3 dados selecionados, botão confirmar"> | <img src="docs/screenshots/game-mobile-boca.png" width="240" alt="Casa F selecionada no modo De Boca: fora de boca por 20 pontos ou de boca por 25"> | <img src="docs/screenshots/game-mobile-dark.png" width="240" alt="Tela da partida no tema escuro"> |
 
 No tablet ou no computador, a tabela completa fica ao lado do painel de
 jogada:
 
-![Tela da partida no computador: tabela com os jogadores nas linhas e o painel de jogada ao lado](docs/screenshots/game-desktop.png)
+<img src="docs/screenshots/game-desktop.png"
+  alt="Tela da partida no computador: tabela com os jogadores nas linhas e o painel de jogada ao lado">
 
-Tema escuro e a tela de regras:
+<img src="docs/screenshots/game-desktop-dark.png" alt="Tela da partida no computador, no tema escuro">
 
-| Tema escuro | Regras |
-| :---: | :---: |
-| <img src="docs/screenshots/game-desktop-dark.png" alt="Tela da partida no tema escuro"> | <img src="docs/screenshots/rules-desktop.png" alt="Tela de regras com a tabela de pontuação"> |
+### Resultado
+
+Um cartão por jogador, com uma barra dividida entre pontos de faces e de
+combinações. Empatados dividem a posição; quem vence com Bozó de boca fica
+em primeiro independentemente dos pontos. "Compartilhar resultado" envia a
+classificação em texto.
+
+| Resultado | Tema escuro | Empate | Bozó de boca |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/result-mobile.png" width="190" alt="Tela de resultado: um cartão por jogador com uma barra dividida entre pontos de faces e de combinações"> | <img src="docs/screenshots/result-mobile-dark.png" width="190" alt="Tela de resultado no tema escuro"> | <img src="docs/screenshots/result-tie-mobile.png" width="190" alt="Resultado com dois jogadores empatados em primeiro e o seguinte em terceiro"> | <img src="docs/screenshots/result-instant-mobile.png" width="190" alt="Resultado de uma partida vencida na hora com Bozó de boca"> |
+
+No computador, onde não há a tela de compartilhar do sistema, o texto é
+copiado:
+
+<img src="docs/screenshots/result-desktop.png" alt="Tela de resultado no computador, com o aviso Resultado copiado">
+
+### Regras, partida salva, confirmações
+
+| Regras | Partida salva | Partida salva ilegível | Descartar partida |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/rules-mobile.png" width="190" alt="Tela de regras no celular"> | <img src="docs/screenshots/resume-mobile.png" width="190" alt="Abertura com uma partida salva: continuar ou descartar"> | <img src="docs/screenshots/invalid-save-mobile.png" width="190" alt="Abertura com uma partida salva que não pôde ser lida, com a opção de descartar"> | <img src="docs/screenshots/discard-mobile.png" width="190" alt="Confirmação antes de descartar a partida atual, no tema escuro"> |
+
+<img src="docs/screenshots/rules-desktop.png" alt="Tela de regras no computador, com a tabela de pontuação">
 
 ## Os dados ficam no aparelho
 

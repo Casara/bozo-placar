@@ -235,14 +235,14 @@ const card = (name, children, props = {}) =>
   });
 
 function button(label, { kind = 'primary', iconName, big = false, wrap = false } = {}) {
-  const color = kind === 'primary' ? 'on-primary' : 'text';
+  const color = { primary: 'on-primary', danger: 'on-danger', ghost: 'text' }[kind];
   const labelProps = wrap ? { sizingH: 'fill', textAlign: 'center' } : {};
   return row(
     label,
     [...(iconName ? [icon(iconName, color)] : []), text(label, big ? 17 : 15, 700, color, labelProps)],
     {
-      fill: kind === 'primary' ? v('primary') : v('surface'),
-      stroke: kind === 'primary' ? null : v('border'),
+      fill: v({ primary: 'primary', danger: 'danger', ghost: 'surface' }[kind]),
+      stroke: kind === 'ghost' ? v('border') : null,
       strokeWeight: 1,
       cornerRadius: 10,
       gap: 8,
@@ -270,8 +270,8 @@ function header(desktop, actions) {
   return row('Cabeçalho', [brand, ...items], { fill: v('brand'), gap: desktop ? 12 : 4, padding: desktop ? [10, 16, 10, 16] : [12, 12, 12, 16] });
 }
 
-const HEADER_SETUP = [['Book', 'Regras'], ['Sun', 'Claro']];
-const HEADER_GAME = [['Trash', 'Descartar'], ['Book', 'Regras'], ['Sun', 'Claro']];
+const HEADER_SETUP = [['Share', 'Compartilhar'], ['Book', 'Regras'], ['Sun', 'Claro']];
+const HEADER_GAME = [['Share', 'Compartilhar'], ['Trash', 'Descartar'], ['Book', 'Regras'], ['Sun', 'Claro']];
 
 /** A full screen; the height hugs the content, as the page scrolls. */
 function screen(name, { desktop = false, actions = HEADER_SETUP, body, bodyProps = {} }) {
@@ -577,12 +577,63 @@ function resultScreen(game, name) {
       row('Legenda', [key('chart-faces'), text('Faces (F1–F6)', 13, 400, 'text-muted'), frame('', [], { width: 4, height: 1 }), key('combo'), text('Combinações (F, S, Q, B)', 13, 400, 'text-muted')], { gap: 6 }),
       column('Ações', [
         button('Revanche (mesmos jogadores)', { big: true }),
+        button('Compartilhar resultado', { kind: 'ghost', iconName: 'Share' }),
         button('Nova configuração', { kind: 'ghost' }),
         text('Ver a tabela completa', 15, 600, 'text-muted', { textDecoration: 'underline', textAlign: 'center', sizingH: 'fill' }),
       ], { gap: 8 }),
       scoreTable(game, { wide: false }),
     ],
   });
+}
+
+// ---------- Saved games and confirmations ----------
+
+/** At startup: a saved game to resume, or one that could not be read. */
+function savedGameScreen(kind) {
+  const body =
+    kind === 'resume'
+      ? [
+          text('Partida em andamento', 26, 800),
+          text(`${players.join(', ')}\nDe Boca · rodada ${getState(midGame).round} de ${ROUNDS} · salva em 04/12/2026, 18:30`, 16, 400, 'text-muted', { sizingH: 'fill', lineHeight: '145%' }),
+          button('Continuar partida', { big: true }),
+          button('Descartar e começar nova', { kind: 'ghost', iconName: 'Trash' }),
+        ]
+      : [
+          text('Não deu para recuperar a partida salva', 26, 800, 'text', { sizingH: 'fill' }),
+          text('Os dados salvos estão incompletos.', 16, 400),
+          button('Descartar dados salvos', { kind: 'danger', iconName: 'Trash', big: true }),
+        ];
+  return screen(kind === 'resume' ? 'Partida salva' : 'Partida salva inválida', { body: [card('Cartão', body)] });
+}
+
+/** The confirmation before discarding a game, over the dimmed game screen. */
+function discardDialog() {
+  return {
+    type: 'frame',
+    name: 'Descartar partida',
+    width: 390,
+    height: 844,
+    props: { fill: v('bg'), clip: true },
+    children: [
+      { ...gameScreen(false), name: 'Partida (fundo)', x: 0, y: 0 },
+      { type: 'rectangle', name: 'Fundo escurecido', x: 0, y: 0, width: 390, height: 844, props: { fill: '#0f1522', opacity: 0.55 } },
+      {
+        ...column('Diálogo', [
+          row('Título', [text('Descartar esta partida?', 18, 800, 'text', { sizingH: 'fill' }), icon('Close', 'text-muted')], { padding: [16, 16, 14, 20], ...BOTTOM_LINE }),
+          column('Texto', [
+            text('A pontuação será apagada deste aparelho e não poderá ser recuperada.', 16, 400, 'text', { sizingH: 'fill', lineHeight: '145%' }),
+            row('Botões', [
+              frame('', [], { sizingH: 'fill', height: 1 }),
+              { ...button('Cancelar', { kind: 'ghost' }), props: { ...button('Cancelar', { kind: 'ghost' }).props, sizingH: 'hug' } },
+              { ...button('Descartar', { kind: 'danger' }), props: { ...button('Descartar', { kind: 'danger' }).props, sizingH: 'hug' } },
+            ], { gap: 8 }),
+          ], { gap: 20, padding: [16, 20, 20, 20] }),
+        ], { fill: v('surface'), cornerRadius: 16, clip: true, gap: 0, sizingH: 'fixed', width: 350 }),
+        x: 20,
+        y: 300,
+      },
+    ],
+  };
 }
 
 // ---------- Rules ----------
@@ -735,6 +786,12 @@ const pages = [
     [resultScreen(instantGame, 'Resultado · Bozó de boca'), 'Claro'],
   ]],
   ['Regras', [[rulesScreen(), 'Claro'], [rulesScreen(), 'Escuro']]],
+  ['Partida salva', [
+    [savedGameScreen('resume'), 'Claro'],
+    [savedGameScreen('invalid'), 'Claro'],
+    [discardDialog(), 'Claro'],
+    [discardDialog(), 'Escuro'],
+  ]],
   ['Compartilhamento', [[sharePreview(), 'Claro']]],
 ];
 
