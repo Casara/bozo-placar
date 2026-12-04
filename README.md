@@ -28,6 +28,9 @@ Leia isto em [português (Brasil)](README.pt-BR.md).
   transposed on phones.
 - The rules, in the app, with the point values the app actually uses, and
   the printable rules and score sheet as a PDF.
+- Share the app, or a game's final ranking as text, through the phone's
+  share sheet (WhatsApp, Telegram, e-mail...); where there is none, the
+  text is copied.
 - Light, dark and system themes.
 - Installable as an app (PWA), works offline, keeps the screen on during a
   game. The setup screen offers the installation: a button on Android and

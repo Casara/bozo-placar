@@ -24,11 +24,14 @@ import { AppHeader } from './components/AppHeader.tsx';
 import { ConfirmDialog } from './components/Dialog.tsx';
 import { TrashIcon } from './components/Icons.tsx';
 import { RulesDialog } from './components/RulesDialog.tsx';
+import { ToastRegion } from './components/ToastRegion.tsx';
 import { formatDateTime, MODE_LABELS } from './format.ts';
 import { useTheme } from './hooks/useTheme.ts';
+import { useToast } from './hooks/useToast.ts';
 import { GameScreen } from './screens/GameScreen.tsx';
 import { ResultScreen } from './screens/ResultScreen.tsx';
 import { SetupScreen } from './screens/SetupScreen.tsx';
+import { APP_SHARE_TEXT, appUrl, resultShareText, shareOrCopy } from './share.ts';
 
 /** What was found in storage at startup, until the user decides about it. */
 type Boot =
@@ -53,6 +56,14 @@ export function App() {
   const [game, setGame] = useState<Game | null>(null);
   const [lastSetup, setLastSetup] = useState<LastSetup | null>(() => loadLastSetup(store));
   const [rulesOpen, setRulesOpen] = useState(false);
+  const [toast, showToast] = useToast();
+
+  /** Shares through the system sheet; where there is none, copies and says so. */
+  const share = async (text: string, copied: string) => {
+    const outcome = await shareOrCopy({ title: 'Bozó Placar', text, url: appUrl() });
+    if (outcome === 'copied') showToast(copied);
+    if (outcome === 'failed') showToast('Não foi possível compartilhar neste navegador');
+  };
   const [confirm, setConfirm] = useState<Confirm>(null);
 
   // Autosave after every change. Discarding clears storage explicitly, so
@@ -140,6 +151,9 @@ export function App() {
         onRematch={() => setGame(rematch(game))}
         onNewSetup={() => setGame(null)}
         onUndo={() => setGame(undo(game))}
+        onShare={() => {
+          void share(resultShareText(game), 'Resultado copiado');
+        }}
       />
     );
   }
@@ -153,6 +167,9 @@ export function App() {
         themePreference={theme.preference}
         onCycleTheme={theme.cycle}
         onOpenRules={() => setRulesOpen(true)}
+        onShare={() => {
+          void share(APP_SHARE_TEXT, 'Link copiado');
+        }}
       >
         {playing && boot === null && (
           <button type="button" className="header-button" onClick={() => setConfirm('discard-current')}>
@@ -163,6 +180,7 @@ export function App() {
       </AppHeader>
       <div id="main">{screen}</div>
 
+      <ToastRegion toast={toast} />
       <RulesDialog open={rulesOpen} onClose={() => setRulesOpen(false)} />
       <ConfirmDialog
         open={confirm !== null}

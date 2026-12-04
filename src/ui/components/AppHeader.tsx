@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 import type { ThemePreference } from '../../storage/theme.ts';
-import { AutoThemeIcon, BookIcon, MoonIcon, SunIcon } from './Icons.tsx';
+import { AutoThemeIcon, BookIcon, MoonIcon, ShareIcon, SunIcon } from './Icons.tsx';
 
 const THEME_UI: Readonly<Record<ThemePreference, { label: string; icon: ReactNode }>> = {
   light: { label: 'Claro', icon: <SunIcon /> },
@@ -13,11 +13,12 @@ interface AppHeaderProps {
   themePreference: ThemePreference;
   onCycleTheme: () => void;
   onOpenRules: () => void;
+  onShare: () => void;
   /** Extra buttons for the current screen (e.g. discard during a game). */
   children?: ReactNode;
 }
 
-export function AppHeader({ themePreference, onCycleTheme, onOpenRules, children }: AppHeaderProps) {
+export function AppHeader({ themePreference, onCycleTheme, onOpenRules, onShare, children }: AppHeaderProps) {
   const theme = THEME_UI[themePreference];
   return (
     <header className="app-header">
@@ -29,6 +30,10 @@ export function AppHeader({ themePreference, onCycleTheme, onOpenRules, children
         </div>
       </div>
       <nav className="app-header__actions" aria-label="Opções">
+        <button type="button" className="header-button" onClick={onShare}>
+          <ShareIcon />
+          <span className="header-button__label">Compartilhar</span>
+        </button>
         {children}
         <button type="button" className="header-button" onClick={onOpenRules}>
           <BookIcon />

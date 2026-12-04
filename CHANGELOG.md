@@ -21,6 +21,10 @@ the versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- A share button in the header sends the app's link, and "Compartilhar
+  resultado" on the result screen sends the final ranking as text, through
+  the system share sheet (WhatsApp, Telegram, e-mail...). Where there is
+  none, the text is copied and the app says so.
 - A link preview image: sharing the address in WhatsApp, Telegram or a
   social network shows the app's name, a score sheet and what it offers.
 - `design/bozo-placar.figcraft`, every screen in both themes, rebuilt from

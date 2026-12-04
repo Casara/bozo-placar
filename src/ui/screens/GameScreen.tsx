@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import { ROUNDS, getState, play, type Category, type Game, type Move } from '../../domain/index.ts';
 import { MovePanel } from '../components/MovePanel.tsx';
 import { ScoreTable } from '../components/ScoreTable.tsx';
+import { ToastRegion } from '../components/ToastRegion.tsx';
 import { describeMove, MODE_LABELS, pts } from '../format.ts';
+import { useToast } from '../hooks/useToast.ts';
 import { useWakeLock } from '../hooks/useWakeLock.ts';
 
 interface GameScreenProps {
@@ -12,23 +14,12 @@ interface GameScreenProps {
   onUndo: () => void;
 }
 
-interface Toast {
-  id: number;
-  text: string;
-}
-
 export function GameScreen({ game, onPlay, onUndo }: GameScreenProps) {
   const state = getState(game);
   const [selected, setSelected] = useState<Category | null>(null);
   const [pending, setPending] = useState<Move | null>(null);
-  const [toast, setToast] = useState<Toast | null>(null);
+  const [toast, showToast] = useToast();
   useWakeLock(true);
-
-  useEffect(() => {
-    if (toast === null) return;
-    const timer = setTimeout(() => { setToast(null); }, 4000);
-    return () => clearTimeout(timer);
-  }, [toast]);
 
   const select = (category: Category | null) => {
     setSelected(category);
@@ -43,17 +34,16 @@ export function GameScreen({ game, onPlay, onUndo }: GameScreenProps) {
     const after = getState(play(game, move));
     const roundClosed = after.status === 'playing' && after.round > state.round;
     const points = after.lastMove?.points ?? 0;
-    setToast({
-      id: Date.now(),
-      text: `${game.config.players[player]}: ${describeMove(move)} = ${pts(points)}${
+    showToast(
+      `${game.config.players[player]}: ${describeMove(move)} = ${pts(points)}${
         roundClosed ? ` · Rodada ${state.round} concluída` : ''
       }`,
-    });
+    );
   };
 
   const undo = () => {
     select(null);
-    setToast(state.lastMove === null ? null : { id: Date.now(), text: `Desfeito: ${describeMove(state.lastMove.move)}` });
+    showToast(state.lastMove === null ? null : `Desfeito: ${describeMove(state.lastMove.move)}`);
     onUndo();
   };
 
@@ -104,13 +94,7 @@ export function GameScreen({ game, onPlay, onUndo }: GameScreenProps) {
         </section>
       </div>
 
-      <div className="toast-region" aria-live="polite">
-        {toast !== null && (
-          <div key={toast.id} className="toast">
-            {toast.text}
-          </div>
-        )}
-      </div>
+      <ToastRegion toast={toast} />
     </main>
   );
 }

@@ -26,6 +26,9 @@ Read this in [English](README.md).
   transposta no celular.
 - As regras no próprio aplicativo, com os valores que ele usa de fato, e as
   regras e a folha de pontuação em PDF para imprimir.
+- Compartilhar o aplicativo, ou a classificação final de uma partida em
+  texto, pela tela de compartilhar do celular (WhatsApp, Telegram,
+  e-mail...); onde ela não existe, o texto é copiado.
 - Tema claro, escuro ou do sistema.
 - Instalável como aplicativo (PWA), funciona offline e mantém a tela ligada
   durante a partida. A tela de configuração oferece a instalação: um botão

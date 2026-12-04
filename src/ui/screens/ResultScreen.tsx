@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 
 import { getState, ranking, type Game } from '../../domain/index.ts';
 import { ScoreTable } from '../components/ScoreTable.tsx';
-import { UndoIcon } from '../components/Icons.tsx';
+import { ShareIcon, UndoIcon } from '../components/Icons.tsx';
 import { describeMove, MODE_LABELS, nameList, ordinal } from '../format.ts';
 
 interface ResultScreenProps {
@@ -10,9 +10,10 @@ interface ResultScreenProps {
   onRematch: () => void;
   onNewSetup: () => void;
   onUndo: () => void;
+  onShare: () => void;
 }
 
-export function ResultScreen({ game, onRematch, onNewSetup, onUndo }: ResultScreenProps) {
+export function ResultScreen({ game, onRematch, onNewSetup, onUndo, onShare }: ResultScreenProps) {
   const state = getState(game);
   // The last move was made at the bottom of the sheet: start from the podium.
   // Braces matter: an effect may only return a cleanup function, and recent
@@ -83,6 +84,9 @@ export function ResultScreen({ game, onRematch, onNewSetup, onUndo }: ResultScre
         <div className="result__actions">
           <button type="button" className="button button--primary button--big" onClick={onRematch}>
             Revanche (mesmos jogadores)
+          </button>
+          <button type="button" className="button button--ghost" onClick={onShare}>
+            <ShareIcon /> Compartilhar resultado
           </button>
           <button type="button" className="button button--ghost" onClick={onNewSetup}>
             Nova configuração

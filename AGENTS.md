@@ -144,6 +144,12 @@ below. ADRs are not edited to change a decision: a new one supersedes them.
   module load (it can fire before React mounts) and its mini-infobar is
   suppressed in favor of the app's button; iOS gets Share → Add to Home
   Screen instructions; nothing shows in standalone mode.
+- **Sharing uses the Web Share API** (`navigator.share`), which opens the
+  system share sheet on phones, so the app needs no integration with any
+  messaging app. Where there is none (most desktop browsers) the text and
+  link are copied to the clipboard and a toast says so. Closing the sheet
+  is not an error. The result's text is built by `resultShareText`
+  (`src/ui/share.ts`, unit-tested) from `ranking`.
 - **Screen Wake Lock** keeps the phone awake during a game, where supported.
 - **The service worker auto-updates.** A new version may reload the page;
   the game is saved after every move, so only an in-progress selection is
