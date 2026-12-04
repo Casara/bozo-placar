@@ -1,0 +1,42 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+    # React, Vite and their plugins move together: one PR per group keeps
+    # them from being merged half-updated.
+    groups:
+      react:
+        patterns:
+          - react
+          - react-dom
+          - "@types/react*"
+      vite:
+        patterns:
+          - vite
+          - vitest
+          - vite-plugin-pwa
+          - "@vitejs/*"
+      lint:
+        patterns:
+          - eslint
+          - "@eslint/*"
+          - typescript-eslint
+          - eslint-plugin-*
+          - globals
+    commit-message:
+      # Conventional Commits, so Dependabot's PRs need no rewording.
+      prefix: "chore(deps)"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels:
+      - dependencies
+    commit-message:
+      prefix: "chore(ci)"

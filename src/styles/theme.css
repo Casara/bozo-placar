@@ -1,0 +1,113 @@
+/*
+ * Design tokens. Components read only these custom properties, never raw
+ * colors, so a theme is just another block of values below. The palette
+ * follows the printed score sheet: navy headers, red combinations, an
+ * orange/cream Total column.
+ *
+ * The theme is chosen by data-theme on <html>, set before the first paint
+ * by the inline script in index.html and kept in step by the app.
+ */
+
+:root {
+  color-scheme: light;
+
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --color-bg: #f6f3ea;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f2f5f9;
+  --color-surface-sunken: #e9edf3;
+  --color-text: #18263f;
+  --color-text-muted: #5a6478;
+  --color-border: #c9d1de;
+  --color-border-strong: #18263f;
+
+  --color-brand: #18263f;
+  --color-on-brand: #ffffff;
+  --color-brand-soft: #2c3e5e;
+
+  --color-primary: #18263f;
+  --color-on-primary: #ffffff;
+  --color-primary-hover: #24385b;
+
+  --color-combo: #c8382e;
+  --color-on-combo: #ffffff;
+  --color-combo-text: #b3302a;
+
+  --color-total-head: #e07b10;
+  --color-on-total-head: #ffffff;
+  --color-total-bg: #fdf6dc;
+  --color-total-text: #7a4300;
+
+  --color-turn-bg: #fff1d6;
+  --color-turn-border: #e07b10;
+  --color-turn-text: #7a4300;
+
+  --color-selected-bg: #18263f;
+  --color-on-selected: #ffffff;
+
+  --color-burned: #8b95a7;
+  --color-flash: #ffe08a;
+
+  --color-danger: #b42318;
+  --color-on-danger: #ffffff;
+  --color-danger-soft: #fdecea;
+
+  --color-focus: #2f6fdb;
+  --color-backdrop: rgb(15 21 34 / 0.55);
+  --shadow-raised: 0 1px 2px rgb(24 38 63 / 0.08), 0 4px 16px rgb(24 38 63 / 0.08);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --tap-size: 48px;
+  --gap: 12px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0e1420;
+  --color-surface: #161f31;
+  --color-surface-alt: #1b263b;
+  --color-surface-sunken: #101827;
+  --color-text: #e8ecf4;
+  --color-text-muted: #9aa6bd;
+  --color-border: #2c3a55;
+  --color-border-strong: #5a6d91;
+
+  --color-brand: #0a101b;
+  --color-on-brand: #e8ecf4;
+  --color-brand-soft: #24314a;
+
+  --color-primary: #e8ecf4;
+  --color-on-primary: #0e1420;
+  --color-primary-hover: #ffffff;
+
+  --color-combo: #d9473c;
+  --color-on-combo: #ffffff;
+  --color-combo-text: #ff8a80;
+
+  --color-total-head: #c56a0a;
+  --color-on-total-head: #ffffff;
+  --color-total-bg: #2b2412;
+  --color-total-text: #ffd27f;
+
+  --color-turn-bg: #33270f;
+  --color-turn-border: #f0a030;
+  --color-turn-text: #ffd27f;
+
+  --color-selected-bg: #e8ecf4;
+  --color-on-selected: #0e1420;
+
+  --color-burned: #6e7a92;
+  --color-flash: #6b5310;
+
+  --color-danger: #ff6b5e;
+  --color-on-danger: #0e1420;
+  --color-danger-soft: #3a1a18;
+
+  --color-focus: #7aa7ff;
+  --color-backdrop: rgb(0 0 0 / 0.65);
+  --shadow-raised: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px rgb(0 0 0 / 0.35);
+}

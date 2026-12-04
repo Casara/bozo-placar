@@ -1,0 +1,107 @@
+# Bozó Placar
+
+[![CI](https://github.com/Casara/bozo-placar/actions/workflows/ci.yml/badge.svg)](https://github.com/Casara/bozo-placar/actions/workflows/ci.yml)
+[![Deploy](https://github.com/Casara/bozo-placar/actions/workflows/pages.yml/badge.svg)](https://github.com/Casara/bozo-placar/actions/workflows/pages.yml)
+[![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
+
+Marcador de partidas presenciais de **General Bozó**. Os dados e o copo são
+de verdade; o aplicativo substitui a folha de papel. Ele não sorteia dados.
+
+Read this in [English](README.md).
+
+**Abrir:** <https://casara.github.io/bozo-placar/>
+
+## Recursos
+
+- Registra uma jogada em no máximo três toques: casa, opção, confirmar. Os
+  pontos de cada opção aparecem antes da escolha.
+- Modos **Normal** e **De Boca** (+5 pontos para Full, Seguida, Quadra ou
+  Bozó no 1º arremesso), mais a regra tradicional opcional "Bozó de boca
+  vence na hora".
+- "Queimar jogada" (marcar zero numa casa), diferenciada de uma casa vazia.
+- Controle de vez e de rodadas, desfazer (quantas jogadas quiser, mesmo
+  depois do fim), ranking final com empates.
+- A tabela completa: jogadores nas linhas no tablet e no computador,
+  transposta no celular.
+- As regras no próprio aplicativo, com os valores que ele usa de fato, e as
+  regras e a folha de pontuação em PDF para imprimir.
+- Tema claro, escuro ou do sistema.
+- Instalável como aplicativo (PWA), funciona offline e mantém a tela ligada
+  durante a partida.
+
+## Telas
+
+No celular: configuração, uma jogada sendo registrada (três toques: casa,
+quantidade de dados, confirmar) e o ranking final.
+
+| Configuração | Partida | Resultado |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/setup-mobile.png" width="240" alt="Tela de configuração: modo de jogo e jogadores na ordem"> | <img src="docs/screenshots/game-mobile.png" width="240" alt="Tela da partida no celular: jogador da vez, casa F6 e 3 dados selecionados, botão confirmar"> | <img src="docs/screenshots/result-mobile.png" width="240" alt="Tela de resultado: ranking e tabela completa"> |
+
+No tablet ou no computador, a tabela completa fica ao lado do painel de
+jogada:
+
+![Tela da partida no computador: tabela com os jogadores nas linhas e o painel de jogada ao lado](docs/screenshots/game-desktop.png)
+
+Tema escuro e a tela de regras:
+
+| Tema escuro | Regras |
+| :---: | :---: |
+| <img src="docs/screenshots/game-desktop-dark.png" alt="Tela da partida no tema escuro"> | <img src="docs/screenshots/rules-desktop.png" alt="Tela de regras com a tabela de pontuação"> |
+
+## Os dados ficam no aparelho
+
+Não há servidor nem conta. A partida é salva no navegador depois de cada
+jogada, só naquele aparelho: não sincroniza entre celulares, tablets e
+computadores. Limpar os dados do navegador apaga a partida.
+
+Depois de carregado, o aplicativo não faz nenhuma requisição de rede: sem
+analytics, sem cookies, sem fontes ou scripts de outros sites.
+
+## Desenvolvimento
+
+Requer Node.js 22 ou mais recente (veja `.tool-versions`).
+
+```sh
+make install   # npm ci
+make dev       # http://localhost:5173/bozo-placar/, também na rede local
+make check     # tipos, lint, testes, build
+make preview   # serve o build de produção como o GitHub Pages
+make screenshots  # refaz docs/screenshots (precisa de Chrome ou Chromium)
+make help      # todos os alvos
+```
+
+As regras do jogo ficam em `src/domain/`, em TypeScript puro, independente
+do React e coberto por testes; os valores de pontuação são configurados em
+`src/domain/rules.ts`. Veja o [AGENTS.md](AGENTS.md) (em inglês) para a
+arquitetura, as invariantes e as decisões de design.
+
+O `make dev` também fica acessível na rede local (o Vite mostra o
+endereço), para testar uma mudança no celular conectado ao mesmo Wi-Fi.
+
+## Publicação no GitHub Pages
+
+Cada push na `main` gera o build, roda os testes e publica o site
+(`.github/workflows/pages.yml`). Uma única vez, depois de criar o
+repositório:
+
+1. Envie o código para `https://github.com/Casara/bozo-placar`.
+2. No repositório, abra **Settings → Pages** e, em **Build and deployment →
+   Source**, escolha **GitHub Actions**.
+3. Faça push na `main` (ou rode o workflow manualmente na aba **Actions**:
+   **Deploy to GitHub Pages → Run workflow**).
+
+Acompanhe a publicação na aba **Actions**; o endereço publicado aparece no
+job `deploy` e em **Settings → Pages**.
+
+O site é servido em `/bozo-placar/`. Se o repositório tiver outro nome,
+altere `base` em `vite.config.ts`.
+
+## Segurança
+
+Veja o [SECURITY.md](SECURITY.md) (em inglês) para relatar uma
+vulnerabilidade de forma privada.
+
+## Licença
+
+[MIT](LICENSE)

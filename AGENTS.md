@@ -1,0 +1,170 @@
+# AGENTS.md
+
+Guidance for AI coding agents working in this repository. `CLAUDE.md`
+imports this file (`@AGENTS.md`) rather than duplicating it, so Codex,
+Cursor and Claude Code all read the same instructions from one place.
+See [README.md](README.md) / [README.pt-BR.md](README.pt-BR.md) for the
+user-facing overview, and [docs/especificacao.md](docs/especificacao.md)
+for the original requirements (in Portuguese).
+
+## What this is
+
+**Bozó Placar** is a score keeper for in-person games of General Bozó, a
+Brazilian dice game: players roll real dice in a cup and use the app instead
+of a paper score sheet. It does not roll dice. It is a static PWA (React +
+TypeScript + Vite) hosted on GitHub Pages, with no backend: the game lives
+in the browser's localStorage and works offline.
+
+The interface, the rules text and all user-facing strings are in Brazilian
+Portuguese. Code, comments, commits and this file are in English.
+
+## Commands
+
+```sh
+make install     # npm ci
+make dev         # dev server at http://localhost:5173/bozo-placar/ (also on the LAN: --host)
+make check       # typecheck + lint + test + build: what CI runs
+make preview     # build, then serve dist/ under /bozo-placar/ like GitHub Pages
+make lint-md     # markdownlint
+make icons       # regenerate public/icons/*.png from the SVGs (ImageMagick 7)
+make screenshots # retake docs/screenshots from the built site (Chrome/Chromium)
+```
+
+Always finish with `make check`. A wrong `base` path only shows up in the
+built site, so check UI work with `make preview` too, not just `make dev`.
+
+## Architecture
+
+```text
+src/domain/      game rules: plain TypeScript, no React, no browser APIs
+  rules.ts         categories, point values (DEFAULT_RULES), face/combo scoring
+  game.ts          Game = config + moves[]; getState, play, undo, rematch
+  ranking.ts       final ranking (standard competition ranking, 1-1-3)
+src/storage/     localStorage, behind a KeyValueStore interface (testable)
+  persistence.ts   save/load/clear the game (validated), last setup
+  theme.ts         theme preference (light | dark | system)
+  store.ts         KeyValueStore, key prefix, in-memory fallback
+src/ui/          React: App (screen flow), screens/, components/, hooks/
+src/styles/      theme.css (design tokens per theme), app.css (layout)
+```
+
+ESLint enforces the boundaries (`eslint.config.js`): `src/domain` imports
+nothing else from `src` and no React; `src/storage` imports no React or UI.
+This is the counterpart of `go-arch-lint` in the Go projects.
+
+## Invariants
+
+- **The game is its moves.** `Game` stores only the config and the ordered
+  `moves[]`. Turn, round, the score sheet, totals and the end of the game
+  are all derived by `getState`. Move `i` belongs to player
+  `i % players.length`. Never add stored fields that duplicate derived
+  state: undo is `moves.slice(0, -1)` and relies on this.
+- **Scoring lives in the domain only.** The UI shows points from
+  `movePoints`/`getState` and never computes them. Point values live in
+  `DEFAULT_RULES`, and the rules screen reads them from there too.
+- **Empty is `null`, burned is `0`.** A burned category ("Queimar jogada")
+  is a `burn` move; it scores 0 and counts as filled.
+- **Saved games are replayed, not trusted.** `loadGame` rebuilds the game by
+  replaying every saved move through `play`, so a corrupt save is reported
+  as invalid and the user is offered to discard it. Changing the saved
+  shape means bumping `SCHEMA_VERSION`.
+- **Storage keys are prefixed** with `bozo-placar:`. On GitHub Pages every
+  project site of a user shares the `<user>.github.io` origin and its
+  localStorage.
+- **The base path `/bozo-placar/` is set once**, in `vite.config.ts`
+  (`base`, manifest `start_url`/`scope`, the service worker's navigation
+  fallback). `index.html` uses relative URLs and code uses
+  `import.meta.env.BASE_URL`; never hard-code `/` paths. Renaming the
+  repository means changing `base`.
+- **The theme key `bozo-placar:theme`** is read twice: by `src/storage/theme.ts`
+  and by the inline script in `index.html` that applies the theme before
+  the first paint. Keep them in step.
+- **Colors only come from CSS custom properties** in `src/styles/theme.css`
+  (`:root` = light, `[data-theme='dark']` = dark). Components never use raw
+  colors.
+
+## Decisions (and why)
+
+- **No library beyond React and the build tooling.** Each dev dependency
+  has a reason: Vite (build), Vitest (tests, shares Vite's config),
+  `vite-plugin-pwa` (generates the service worker and precache list from
+  the hashed build output, which a hand-written worker would have to
+  track), ESLint + typescript-eslint + react-hooks (lint, boundaries).
+  No Redux (one `useState` holds the game), no router (three screens), no
+  drag-and-drop library (see below), no component library.
+- **TypeScript is pinned to `~6.0`**: typescript-eslint does not yet
+  support TypeScript 7. Lift the pin when it does.
+- **Drag-and-drop uses pointer events**, not the HTML5 drag-and-drop API,
+  which does not fire on touch screens. The up/down buttons and arrow keys
+  on the handle are the accessible alternative.
+- **Recording a move is at most 3 taps**: category, option (points already
+  shown), confirm. F, S, Q and B need no "which combination" input: the
+  category is the combination. In De Boca mode they offer two buttons
+  (plain and de boca).
+- **Ties share a position** and the next one is skipped (1, 1, 3). The
+  rules define no tie-breaker, so none is invented; tied players are
+  listed in seating order.
+- **"Bozó de boca vence na hora"** is an opt-in house rule (from the printed
+  rules), only in De Boca mode. The winner ranks first regardless of
+  points; the others are ranked from second place on.
+- **"Pedir baixo"** affects how dice are read, not how points are recorded,
+  so it is only explained on the rules screen.
+- **Screen Wake Lock** keeps the phone awake during a game, where supported.
+- **The service worker auto-updates.** A new version may reload the page;
+  the game is saved after every move, so only an in-progress selection is
+  lost.
+
+## Testing
+
+`src/**/*.test.ts`, run by Vitest in Node (no DOM). The domain and storage
+are fully covered by unit tests: scoring, the De Boca bonus, recording,
+burning, turns, rounds, undo, end of game, ranking, and recovering (or
+rejecting) a saved game. Storage tests use `memoryStore()`, never the real
+localStorage.
+
+There are no automated UI tests yet. UI changes are checked by hand (or with
+a headless browser) on a phone-width and a desktop-width viewport, in both
+themes. Check under `make dev` as well as `make preview`: React's StrictMode
+(dev only) mounts every component twice and runs effect cleanups at once,
+while the production build only runs them when a screen is left. A broken
+cleanup can pass on the first screen it appears in production and crash
+only when the user leaves it, so also walk away from each screen
+(result → rematch / new setup).
+
+React effects must use a braced body: a shorthand arrow returns its
+expression, and React calls anything returned as the cleanup. ESLint
+enforces this (`no-restricted-syntax` in `eslint.config.js`) after
+`useEffect(() => window.scrollTo(...))` blanked the result screen: the DOM
+types say `scrollTo` returns `void`, but current Chrome returns a Promise.
+
+## Screenshots
+
+`docs/screenshots/*.png` are used by both READMEs. They are generated by
+`scripts/screenshots.mjs` (`make screenshots`), which builds realistic games
+with the real domain, loads them through localStorage and captures the
+built site at 390×844 (2×) and 1366×820. After a visible UI change, retake
+them and look at them before committing. `playwright-core` is installed on
+demand into `.cache/tools` (ignored by git), not added to `package.json`.
+
+## Design
+
+The visual identity follows the printed score sheet
+(`public/regras-general-bozo.pdf`): navy headers, red combination columns,
+an orange/cream Total. The icon is a die showing five with a red center pip
+(`public/favicon.svg`; the maskable variant is `scripts/icons.svg`).
+
+The original requirements asked for the design to be explored in FigCraft
+through its MCP server. At the time of the first version the FigCraft MCP
+server was not configured, so the first design was made directly in code.
+If FigCraft tools are available, use them for design exploration (never as
+a source of game rules), then bring the result back into the tokens in
+`theme.css`.
+
+## Conventions
+
+- Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`,
+  `chore(deps):` ...).
+- User-facing documentation is bilingual: `README.md` (English) and
+  `README.pt-BR.md` (Portuguese). Change both together.
+- `CHANGELOG.md` follows Keep a Changelog.
+- `.editorconfig`: 2 spaces, LF, final newline.

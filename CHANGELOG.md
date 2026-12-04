@@ -1,0 +1,43 @@
+# Changelog
+
+All notable changes to this project are documented here.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
+the versioning follows [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-12-04
+
+Initial version.
+
+### Added
+
+- Game rules as a framework-free domain (`src/domain`): face and
+  combination scoring from one rules configuration, the De Boca bonus,
+  burning a category, turn and round control, multi-level undo, end of
+  game, and the final ranking with shared positions for ties.
+- Optional house rule "Bozó de boca vence na hora" (De Boca mode only).
+- Setup screen: Normal or De Boca mode, two to twelve players, reordering
+  by drag-and-drop (touch included), buttons or arrow keys; remembers the
+  last players.
+- Game screen: current player, round and progress, a move panel that
+  records a move in at most three taps, the score sheet (transposed on
+  phones), feedback after every move.
+- Result screen: ranking, full sheet, rematch, new setup, undo.
+- Rules screen with the point values the app uses, and the printable rules
+  and score sheet (PDF).
+- Automatic saving in localStorage after every move, with validation on
+  load; continue or discard a saved game.
+- Light, dark and system themes, applied before the first paint.
+- PWA: installable, offline after the first visit, screen kept awake
+  during a game.
+- CI (typecheck, lint, tests, build, Markdown) and GitHub Pages deployment.
+- A lint rule that rejects React effects written as shorthand arrows,
+  whose returned value React would call as the cleanup.
+- Screenshots in the READMEs, and `make screenshots` to retake them.
+- `SECURITY.md`, with the threat model and private vulnerability reporting.
+- `make dev` also listens on the local network, to test on a phone.
+
+[Unreleased]: https://github.com/Casara/bozo-placar/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Casara/bozo-placar/releases/tag/v0.1.0

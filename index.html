@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Bozó Placar</title>
+    <meta name="description" content="General Bozó: marcador de partidas presenciais. Funciona offline." />
+    <meta name="theme-color" content="#18263f" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <!--
+      Applies the saved theme before the first paint, so a dark-theme user
+      never sees a white flash while React loads. The key must match
+      THEME_KEY in src/storage/theme.ts; "system" (or nothing saved) follows
+      the OS, and light is the fallback.
+    -->
+    <script>
+      (function () {
+        var theme = 'light';
+        try {
+          var saved = localStorage.getItem('bozo-placar:theme');
+          if (saved === 'light' || saved === 'dark') theme = saved;
+          else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>O Bozó Placar precisa de JavaScript para funcionar.</noscript>
+    <script type="module" src="./src/main.tsx"></script>
+  </body>
+</html>
