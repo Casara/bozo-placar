@@ -23,6 +23,8 @@ the versioning follows [Semantic Versioning](https://semver.org/).
 
 - A link preview image: sharing the address in WhatsApp, Telegram or a
   social network shows the app's name, a score sheet and what it offers.
+- `design/bozo-placar.figcraft`, every screen in both themes, rebuilt from
+  the code by `make design`.
 - The setup screen offers to install the app: a button that opens the
   browser's install dialog where it supports one (Chrome, Edge), and
   instructions on iPhone and iPad, where Safari never asks. Hidden once

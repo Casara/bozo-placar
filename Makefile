@@ -8,9 +8,10 @@ MARKDOWNLINT := markdownlint-cli2@0.23.2
 PLAYWRIGHT   := playwright-core@1.65.2
 # Installed on demand, outside node_modules, so `npm ci` never pulls it.
 TOOLS_DIR    := .cache/tools
+FIGCRAFT     ?= figcraft-cli
 CHROME       ?= $(shell command -v google-chrome || command -v chromium || command -v chromium-browser)
 
-.PHONY: help install dev build preview typecheck lint lint-md test test-watch check icons screenshots clean
+.PHONY: help install dev build preview typecheck lint lint-md test test-watch check icons screenshots design clean
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-12s\033[0m %s\n", $$1, $$2}'
@@ -54,6 +55,15 @@ screenshots: build ## Retake docs/screenshots (needs Chrome or Chromium; overrid
 		trap 'kill $$pid' EXIT; sleep 2; \
 		CHROME="$(CHROME)" PLAYWRIGHT="$(CURDIR)/$(TOOLS_DIR)/node_modules/playwright-core/index.mjs" \
 		BASE=http://localhost:4173/bozo-placar/ node scripts/screenshots.mjs
+
+design: ## Rebuild design/bozo-placar.figcraft and public/og.png (needs figcraft-cli)
+	@command -v $(FIGCRAFT) > /dev/null || { echo "figcraft-cli not found: make design FIGCRAFT=/path/to/figcraft-cli" >&2; exit 1; }
+	@mkdir -p $(TOOLS_DIR) design
+	@node scripts/design.mjs > $(TOOLS_DIR)/design.json
+	@$(FIGCRAFT) run --no-system-fonts $(TOOLS_DIR)/design.json --out design/bozo-placar.figcraft \
+		--automation-read-root $(CURDIR)/$(TOOLS_DIR) \
+		--automation-write-root $(CURDIR)/design --automation-write-root $(CURDIR)/public > /dev/null
+	@echo design/bozo-placar.figcraft public/og.png
 
 clean: ## Remove build output
 	@rm -rf dist dev-dist node_modules/.tmp

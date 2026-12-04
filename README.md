@@ -87,6 +87,7 @@ make dev       # http://localhost:5173/bozo-placar/, also on your local network
 make check     # typecheck, lint, tests, build
 make preview   # serve the production build as GitHub Pages will
 make screenshots  # retake docs/screenshots (needs Chrome or Chromium)
+make design    # rebuild design/bozo-placar.figcraft and public/og.png (needs FigCraft)
 make help      # every target
 ```
 
@@ -95,6 +96,12 @@ React and fully unit-tested; point values are configured in
 `src/domain/rules.ts`. See [AGENTS.md](AGENTS.md) for the architecture,
 invariants and design decisions, and [docs/architecture/](docs/architecture/)
 for the architecture decision records (ADRs).
+
+Every screen, in both themes, is also in
+[design/bozo-placar.figcraft](design/bozo-placar.figcraft), a
+FigCraft file rebuilt from the code by `make design`:
+its colors are variables made from the app's theme, so it is a starting
+point for exploring a design, which then goes back into the code.
 
 `make dev` also listens on your local network (Vite prints the address), so
 you can try a change on a phone on the same Wi-Fi.

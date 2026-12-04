@@ -87,6 +87,7 @@ make dev       # http://localhost:5173/bozo-placar/, também na rede local
 make check     # tipos, lint, testes, build
 make preview   # serve o build de produção como o GitHub Pages
 make screenshots  # refaz docs/screenshots (precisa de Chrome ou Chromium)
+make design    # refaz design/bozo-placar.figcraft e public/og.png (precisa do FigCraft)
 make help      # todos os alvos
 ```
 
@@ -96,6 +97,12 @@ do React e coberto por testes; os valores de pontuação são configurados em
 arquitetura, as invariantes e as decisões de design, e
 [docs/architecture/](docs/architecture/) para os registros de decisões de
 arquitetura (ADRs, em inglês).
+
+Todas as telas, nos dois temas, também estão em
+[design/bozo-placar.figcraft](design/bozo-placar.figcraft), um arquivo do
+FigCraft refeito a partir do código pelo
+`make design`: as cores são variáveis criadas do tema do app, então ele é o
+ponto de partida para explorar um design, que depois volta para o código.
 
 O `make dev` também fica acessível na rede local (o Vite mostra o
 endereço), para testar uma mudança no celular conectado ao mesmo Wi-Fi.

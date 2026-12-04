@@ -23,4 +23,7 @@ TEMP.md
 # personal or machine-specific belongs in settings.local.json instead.
 .claude/settings.local.json
 
+# MCP servers of one machine (FigCraft attached to a local app): personal setup.
+.mcp.json
+
 .DS_Store

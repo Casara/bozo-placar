@@ -28,6 +28,7 @@ make preview     # build, then serve dist/ under /bozo-placar/ like GitHub Pages
 make lint-md     # markdownlint
 make icons       # regenerate public/icons/*.png from the SVGs (ImageMagick 7)
 make screenshots # retake docs/screenshots from the built site (Chrome/Chromium)
+make design      # rebuild design/bozo-placar.figcraft and public/og.png (figcraft-cli)
 ```
 
 Always finish with `make check`. A wrong `base` path only shows up in the
@@ -187,12 +188,31 @@ The visual identity follows the printed score sheet
 an orange/cream Total. The icon is a die showing five with a red center pip
 (`public/favicon.svg`; the maskable variant is `scripts/icons.svg`).
 
-The original requirements asked for the design to be explored in FigCraft
-through its MCP server. At the time of the first version the FigCraft MCP
-server was not configured, so the first design was made directly in code.
-If FigCraft tools are available, use them for design exploration (never as
-a source of game rules), then bring the result back into the tokens in
-`theme.css`.
+The original requirements asked for the design to be explored in FigCraft.
+The first version was designed directly in code; FigCraft came in later,
+for the result screen (bars, chosen over a podium) and the link preview.
+
+- **`design/bozo-placar.figcraft`** holds every screen in both themes. It
+  is generated, not hand-drawn: `scripts/design.mjs` emits a FigCraft
+  script and `make design` runs it headless with `figcraft-cli`. Colors are
+  variables made from `theme.css` (collection "Tema", modes Claro and
+  Escuro), icons are the paths of `Icons.tsx`, and the games come from the
+  real domain. The output is byte-for-byte reproducible.
+- **The code is the source of truth.** Explore in FigCraft (a copy of the
+  file, or the app through its MCP server), then bring the decision back
+  into `theme.css` and the components, and rebuild the file. Edits made in
+  the generated file are lost on the next `make design`. FigCraft is never
+  a source of game rules.
+- After a visible UI change, update `scripts/design.mjs` along with the
+  component, run `make design`, and look at the result.
+- **`public/og.png`** (the link preview, 1200×630) is exported from the
+  file's "Compartilhamento" page by the same run; it uses fixed colors, not
+  the theme. `index.html` points `og:image` at it through `%SITE_URL%`,
+  which `vite.config.ts` fills in (link previews need absolute URLs).
+  `og.png` is left out of the service worker's precache.
+- **The FigCraft MCP server** is set up per machine in `.mcp.json`
+  (ignored by git): `figcraft-cli mcp --attach 7979`, attached to the app
+  started with `figcraft --control 7979`.
 
 ## Conventions
 
