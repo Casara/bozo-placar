@@ -13,6 +13,9 @@ the versioning follows [Semantic Versioning](https://semver.org/).
   theme's cream, which flashed before the app in the dark theme.
 - The page background matches the theme from the first frame, before the
   stylesheet arrives (it was briefly white).
+- The rules screen and the READMEs explain how places are numbered after a
+  tie (1st, 1st, 3rd: standard competition ranking) and how that differs
+  from dense ranking (1st, 1st, 2nd).
 
 ### Added
 

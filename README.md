@@ -32,6 +32,22 @@ Leia isto em [português (Brasil)](README.pt-BR.md).
   game. The setup screen offers the installation: a button on Android and
   computers, instructions on iPhone (Share → Add to Home Screen).
 
+## Ranking and ties
+
+The rules don't say how to number places after a tie, and there are two
+common conventions:
+
+| Convention | Totals 50, 50, 40, 30 | A place means |
+| --- | --- | --- |
+| **Standard competition** (used here) | 1st, 1st, **3rd**, 4th | how many players finished ahead of you, plus one |
+| Dense | 1st, 1st, **2nd**, 3rd | how many different totals finished ahead of you, plus one |
+
+Bozó Placar uses standard competition ranking, the one used in sports: two
+gold medals mean no silver, and the next medal is bronze. Tied players
+share the place and are listed in seating order; no tie-breaker is
+invented. If a game ends on a Bozó de boca (optional rule), that player is
+1st and the others are ranked from 2nd on.
+
 ## Screenshots
 
 On a phone: setup, a move being recorded (three taps: category, number of

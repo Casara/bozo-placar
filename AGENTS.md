@@ -112,9 +112,12 @@ This is the counterpart of `go-arch-lint` in the Go projects.
   shown), confirm. F, S, Q and B need no "which combination" input: the
   category is the combination. In De Boca mode they offer two buttons
   (plain and de boca).
-- **Ties share a position** and the next one is skipped (1, 1, 3). The
-  rules define no tie-breaker, so none is invented; tied players are
-  listed in seating order.
+- **Ties share a position** and the next one is skipped (1, 1, 3):
+  standard competition ranking, as in sports. The alternative, dense
+  ranking (1, 1, 2), was considered and the owner kept competition
+  ranking; both READMEs explain the two conventions, since a player may
+  expect the other. The rules define no tie-breaker, so none is invented;
+  tied players are listed in seating order.
 - **"Bozó de boca vence na hora"** is an opt-in house rule (from the printed
   rules), only in De Boca mode. The winner ranks first regardless of
   points; the others are ranked from second place on.

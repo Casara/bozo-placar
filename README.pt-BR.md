@@ -31,6 +31,22 @@ Read this in [English](README.md).
   no Android e no computador, instruções no iPhone (Compartilhar →
   Adicionar à Tela de Início).
 
+## Ranking e empates
+
+As regras não dizem como numerar as posições depois de um empate, e há duas
+convenções comuns:
+
+| Convenção | Totais 50, 50, 40, 30 | A posição indica |
+| --- | --- | --- |
+| **Competição** (usada aqui) | 1º, 1º, **3º**, 4º | quantos jogadores ficaram à sua frente, mais um |
+| Densa | 1º, 1º, **2º**, 3º | quantos totais diferentes ficaram à sua frente, mais um |
+
+O Bozó Placar usa a de competição, a mesma dos esportes: com dois ouros
+empatados não há prata, e a próxima medalha é bronze. Os empatados dividem
+a posição e aparecem na ordem em que jogam; nenhum critério de desempate é
+inventado. Se a partida terminar num Bozó de boca (regra opcional), esse
+jogador fica em 1º e os demais contam a partir do 2º.
+
 ## Telas
 
 No celular: configuração, uma jogada sendo registrada (três toques: casa,

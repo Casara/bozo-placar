@@ -82,7 +82,7 @@ export function RulesDialog({ open, onClose }: { open: boolean; onClose: () => v
           </li>
           <li>
             <strong>Fim de jogo:</strong> depois das {ROUNDS} rodadas, somam-se todas as casas. Vence quem tiver
-            o maior total. Empatados dividem a posição.
+            o maior total. Empatados dividem a posição, e a seguinte é pulada: com dois empatados em 1º, o próximo fica em 3º.
           </li>
         </ul>
 
