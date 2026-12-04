@@ -1,6 +1,6 @@
 /// <reference types="vitest/config" />
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 // GitHub Pages serves a project site from a subdirectory named after the
@@ -8,11 +8,20 @@ import { VitePWA } from 'vite-plugin-pwa';
 // the manifest's start_url/scope and the service worker's scope all hang
 // off this one value. Renaming the repository means changing it here.
 const base = '/bozo-placar/';
+// The published address. Link previews (Open Graph) need absolute URLs,
+// which index.html gets from this value through %SITE_URL%.
+const siteUrl = `https://casara.github.io${base}`;
+
+const siteUrlInHtml: Plugin = {
+  name: 'site-url-in-html',
+  transformIndexHtml: (html) => html.replaceAll('%SITE_URL%', siteUrl),
+};
 
 export default defineConfig({
   base,
   plugins: [
     react(),
+    siteUrlInHtml,
     VitePWA({
       registerType: 'autoUpdate',
       // Everything the game needs is static and small: precache it all so
@@ -20,6 +29,8 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,pdf}'],
         navigateFallback: `${base}index.html`,
+        // The link-preview image is fetched by other sites, never by the app.
+        globIgnores: ['og.png'],
       },
       includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png', 'regras-general-bozo.pdf'],
       manifest: {

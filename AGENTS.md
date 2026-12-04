@@ -73,7 +73,8 @@ This is the counterpart of `go-arch-lint` in the Go projects.
   localStorage.
 - **The base path `/bozo-placar/` is set once**, in `vite.config.ts`
   (`base`, manifest `start_url`/`scope`, the service worker's navigation
-  fallback). `index.html` uses relative URLs and code uses
+  fallback, and `siteUrl`, the published address used by the link-preview
+  tags). `index.html` uses relative URLs and code uses
   `import.meta.env.BASE_URL`; never hard-code `/` paths. Renaming the
   repository means changing `base`.
 - **The theme key `bozo-placar:theme`** is read twice: by `src/storage/theme.ts`
