@@ -40,10 +40,13 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/
 await mkdir(OUT, { recursive: true });
 
 async function shoot(name, { mobile, theme, game, before }) {
+  // Animations off (the CSS honors prefers-reduced-motion): otherwise the
+  // last-move highlight is caught at a random point of its fade and the
+  // pictures differ on every run.
   const context = await browser.newContext(
     mobile
-      ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, colorScheme: theme }
-      : { viewport: { width: 1366, height: 820 }, colorScheme: theme },
+      ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, colorScheme: theme, reducedMotion: 'reduce' }
+      : { viewport: { width: 1366, height: 820 }, colorScheme: theme, reducedMotion: 'reduce' },
   );
   const page = await context.newPage();
   await page.goto(BASE);
@@ -58,8 +61,6 @@ async function shoot(name, { mobile, theme, game, before }) {
   await page.reload();
   if (game !== undefined) await page.getByRole('button', { name: /Continuar partida|Ver resultado/ }).click();
   await before?.(page);
-  // Let the entry animations settle.
-  await page.waitForTimeout(400);
   await page.screenshot({ path: `${OUT}${name}.png` });
   await context.close();
   console.log(`docs/screenshots/${name}.png`);
