@@ -7,6 +7,15 @@ updates:
       interval: weekly
     labels:
       - dependencies
+    ignore:
+      # typescript-eslint supports TypeScript < 6.1 only (see AGENTS.md):
+      # TypeScript 7 breaks `npm ci`. Lift this together with the ~6.0 pin.
+      - dependency-name: typescript
+        versions: [">=6.1.0"]
+      # Node's types follow the Node version the project runs on
+      # (.tool-versions), not the newest Node: bump both together by hand.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     # React, Vite and their plugins move together: one PR per group keeps
     # them from being merged half-updated.
     groups:
