@@ -9,6 +9,21 @@
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
     <!--
+      The page background before the stylesheet arrives: without it the
+      first frames are white, even in the dark theme. These two values copy
+      --color-bg from src/styles/theme.css (light and dark): keep them in
+      step. The only colors outside theme.css, because this runs before it.
+    -->
+    <style>
+      html {
+        background: #f6f3ea;
+      }
+      html[data-theme='dark'] {
+        background: #0e1420;
+        color-scheme: dark;
+      }
+    </style>
+    <!--
       Applies the saved theme before the first paint, so a dark-theme user
       never sees a white flash while React loads. The key must match
       THEME_KEY in src/storage/theme.ts; "system" (or nothing saved) follows

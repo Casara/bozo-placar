@@ -32,7 +32,11 @@ export default defineConfig({
         display: 'standalone',
         orientation: 'any',
         theme_color: '#18263f',
-        background_color: '#f6f3ea',
+        // Android paints its launch splash with this color. The manifest
+        // allows a single color for both themes, so it is the brand navy
+        // (the header's color in both), not the light theme's paper, which
+        // flashed before a dark-theme app.
+        background_color: '#18263f',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },

@@ -7,6 +7,13 @@ the versioning follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- The Android launch splash is the brand navy instead of the light
+  theme's cream, which flashed before the app in the dark theme.
+- The page background matches the theme from the first frame, before the
+  stylesheet arrives (it was briefly white).
+
 ### Added
 
 - The setup screen offers to install the app: a button that opens the

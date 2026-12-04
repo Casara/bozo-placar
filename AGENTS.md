@@ -81,7 +81,11 @@ This is the counterpart of `go-arch-lint` in the Go projects.
   the first paint. Keep them in step.
 - **Colors only come from CSS custom properties** in `src/styles/theme.css`
   (`:root` = light, `[data-theme='dark']` = dark). Components never use raw
-  colors.
+  colors. Two exceptions, both outside the stylesheet: the inline `<style>`
+  in `index.html` copies `--color-bg` of each theme (the background before
+  the stylesheet loads), and the manifest in `vite.config.ts` sets the
+  brand navy as `theme_color` and `background_color` (Android's launch
+  splash; one color for both themes). Change them along with the tokens.
 
 ## Decisions (and why)
 
