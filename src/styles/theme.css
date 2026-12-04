@@ -25,6 +25,8 @@
   --color-brand: #18263f;
   --color-on-brand: #ffffff;
   --color-brand-soft: #2c3e5e;
+  /* Face points in the result bars, next to --color-combo. */
+  --color-chart-faces: #2c3e5e;
 
   --color-primary: #18263f;
   --color-on-primary: #ffffff;
@@ -79,6 +81,7 @@
   --color-brand: #0a101b;
   --color-on-brand: #e8ecf4;
   --color-brand-soft: #24314a;
+  --color-chart-faces: #7f93b8;
 
   --color-primary: #e8ecf4;
   --color-on-primary: #0e1420;

@@ -1,10 +1,16 @@
 import { getState, type Game } from './game.ts';
-import { DEFAULT_RULES, type Rules } from './rules.ts';
+import { COMBO_CATEGORIES, DEFAULT_RULES, FACE_CATEGORIES, type Category, type Rules } from './rules.ts';
 
 export interface RankingEntry {
   readonly player: number;
   readonly name: string;
   readonly total: number;
+  /** Points from the face categories (F1 to F6). */
+  readonly faces: number;
+  /** Points from the combinations (F, S, Q, B), De Boca bonus included. */
+  readonly combinations: number;
+  /** Categories burned ("Queimar jogada"). */
+  readonly burned: number;
   /** 1-based; tied players share a position and the next one is skipped (1, 1, 3). */
   readonly position: number;
   /** Won on the spot with a Bozó de boca (house rule). */
@@ -22,11 +28,20 @@ export interface RankingEntry {
 export function ranking(game: Game, rules: Rules = DEFAULT_RULES): RankingEntry[] {
   const state = getState(game, rules);
   const winner = state.instantWinner;
-  const entries = game.config.players.map((name, player) => ({
-    player,
-    name,
-    total: state.totals[player] ?? 0,
-  }));
+  const count = game.config.players.length;
+  const entries = game.config.players.map((name, player) => {
+    const row = state.sheet[player];
+    const sum = (categories: readonly Category[]) =>
+      categories.reduce((acc, category) => acc + (row?.[category] ?? 0), 0);
+    return {
+      player,
+      name,
+      total: state.totals[player] ?? 0,
+      faces: sum(FACE_CATEGORIES),
+      combinations: sum(COMBO_CATEGORIES),
+      burned: game.moves.filter((move, index) => index % count === player && move.kind === 'burn').length,
+    };
+  });
 
   const others = entries
     .filter((entry) => entry.player !== winner)

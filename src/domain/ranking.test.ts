@@ -60,4 +60,17 @@ describe('ranking', () => {
       [3, 'Caio', 12, false],
     ]);
   });
+
+  it('splits each total into faces and combinations and counts burned categories', () => {
+    const config: GameConfig = { mode: 'boca', players: ['Ana', 'Bia'], bozoDeBocaWins: false };
+    let game = afterRound(config, [face(3), { kind: 'combo', category: 'S', firstThrow: true }]);
+    game = play(game, { kind: 'burn', category: 'B' });
+    game = play(game, { kind: 'face', category: 'F2', dice: 2 });
+
+    const result = ranking(game);
+    expect(result.map((e) => [e.name, e.total, e.faces, e.combinations, e.burned])).toEqual([
+      ['Bia', 39, 4, 35, 0],
+      ['Ana', 18, 18, 0, 1],
+    ]);
+  });
 });

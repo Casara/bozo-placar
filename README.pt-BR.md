@@ -20,7 +20,8 @@ Read this in [English](README.md).
   vence na hora".
 - "Queimar jogada" (marcar zero numa casa), diferenciada de uma casa vazia.
 - Controle de vez e de rodadas, desfazer (quantas jogadas quiser, mesmo
-  depois do fim), ranking final com empates.
+  depois do fim), ranking final com empates e uma barra por jogador
+  mostrando quanto do total veio das faces e quanto das combinações.
 - A tabela completa: jogadores nas linhas no tablet e no computador,
   transposta no celular.
 - As regras no próprio aplicativo, com os valores que ele usa de fato, e as
@@ -54,7 +55,7 @@ quantidade de dados, confirmar) e o ranking final.
 
 | Configuração | Partida | Resultado |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/setup-mobile.png" width="240" alt="Tela de configuração: modo de jogo e jogadores na ordem"> | <img src="docs/screenshots/game-mobile.png" width="240" alt="Tela da partida no celular: jogador da vez, casa F6 e 3 dados selecionados, botão confirmar"> | <img src="docs/screenshots/result-mobile.png" width="240" alt="Tela de resultado: ranking e tabela completa"> |
+| <img src="docs/screenshots/setup-mobile.png" width="240" alt="Tela de configuração: modo de jogo e jogadores na ordem"> | <img src="docs/screenshots/game-mobile.png" width="240" alt="Tela da partida no celular: jogador da vez, casa F6 e 3 dados selecionados, botão confirmar"> | <img src="docs/screenshots/result-mobile.png" width="240" alt="Tela de resultado: um cartão por jogador com uma barra dividida entre pontos de faces e de combinações"> |
 
 No tablet ou no computador, a tabela completa fica ao lado do painel de
 jogada:

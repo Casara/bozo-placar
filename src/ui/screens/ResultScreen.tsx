@@ -2,8 +2,8 @@ import { useEffect } from 'react';
 
 import { getState, ranking, type Game } from '../../domain/index.ts';
 import { ScoreTable } from '../components/ScoreTable.tsx';
-import { TrophyIcon, UndoIcon } from '../components/Icons.tsx';
-import { describeMove, MODE_LABELS, nameList, ordinal, pts } from '../format.ts';
+import { UndoIcon } from '../components/Icons.tsx';
+import { describeMove, MODE_LABELS, nameList, ordinal } from '../format.ts';
 
 interface ResultScreenProps {
   game: Game;
@@ -24,6 +24,10 @@ export function ResultScreen({ game, onRematch, onNewSetup, onUndo }: ResultScre
   const winners = entries.filter((entry) => entry.position === 1);
   const instant = entries.find((entry) => entry.instantWin);
   const tiedAt = (position: number) => entries.filter((entry) => entry.position === position).length > 1;
+  // Bars are relative to the highest total, which is not the winner's when a
+  // Bozó de boca ended the game.
+  const highest = Math.max(1, ...entries.map((entry) => entry.total));
+  const share = (points: number) => `${(100 * points) / highest}%`;
 
   const headline =
     instant !== undefined
@@ -34,28 +38,47 @@ export function ResultScreen({ game, onRematch, onNewSetup, onUndo }: ResultScre
 
   return (
     <main className="screen">
-      <section className="card result" aria-labelledby="result-title">
-        <p className="result__eyebrow">
-          Fim de jogo · {MODE_LABELS[game.config.mode]}
-          {state.instantWinner === null ? ` · ${state.round} rodadas` : ` · rodada ${state.round}`}
-        </p>
-        <h1 id="result-title" className="result__title">
-          <TrophyIcon /> {headline}
-        </h1>
+      <section className="result" aria-labelledby="result-title">
+        <header>
+          <p className="result__eyebrow">
+            Fim de jogo · {MODE_LABELS[game.config.mode]}
+            {state.instantWinner === null ? ` · ${state.round} rodadas` : ` · rodada ${state.round}`}
+          </p>
+          <h1 id="result-title" className="result__title">
+            {headline}
+          </h1>
+        </header>
 
         <ol className="ranking">
           {entries.map((entry) => (
-            <li key={entry.player} className={entry.position === 1 ? 'ranking__row is-winner' : 'ranking__row'}>
-              <span className="ranking__position">{ordinal(entry.position)}</span>
-              <span className="ranking__name">
-                {entry.name}
-                {entry.instantWin && <span className="badge">Bozó de boca</span>}
-                {tiedAt(entry.position) && <span className="badge badge--muted">empate</span>}
-              </span>
-              <span className="ranking__total">{pts(entry.total)}</span>
+            <li key={entry.player} className={entry.position === 1 ? 'ranking__card is-winner' : 'ranking__card'}>
+              <div className="ranking__line">
+                <span className="ranking__position">{ordinal(entry.position)}</span>
+                <span className="ranking__name">
+                  {entry.name}
+                  {entry.instantWin && <span className="badge">Bozó de boca</span>}
+                  {tiedAt(entry.position) && <span className="badge badge--muted">empate</span>}
+                </span>
+                <span className="ranking__total">
+                  {entry.total} <small>{entry.total === 1 ? 'pt' : 'pts'}</small>
+                </span>
+              </div>
+              <div className="ranking__bar" aria-hidden="true">
+                <span className="ranking__bar-faces" style={{ width: share(entry.faces) }} />
+                <span className="ranking__bar-combos" style={{ width: share(entry.combinations) }} />
+              </div>
+              <p className="ranking__detail">
+                Faces {entry.faces} · Combinações {entry.combinations}
+                {entry.burned > 0 && ` · ${entry.burned === 1 ? '1 queimada' : `${entry.burned} queimadas`}`}
+              </p>
             </li>
           ))}
         </ol>
+
+        <p className="ranking__legend" aria-hidden="true">
+          <span className="ranking__key ranking__key--faces" /> Faces (F1–F6)
+          <span className="ranking__key ranking__key--combos" /> Combinações (F, S, Q, B)
+        </p>
 
         <div className="result__actions">
           <button type="button" className="button button--primary button--big" onClick={onRematch}>
@@ -64,10 +87,13 @@ export function ResultScreen({ game, onRematch, onNewSetup, onUndo }: ResultScre
           <button type="button" className="button button--ghost" onClick={onNewSetup}>
             Nova configuração
           </button>
+          <a className="result__table-link" href="#tabela">
+            Ver a tabela completa
+          </a>
         </div>
       </section>
 
-      <section className="card" aria-label="Tabela completa">
+      <section id="tabela" className="card" aria-label="Tabela completa">
         <ScoreTable players={game.config.players} state={state} />
         {state.lastMove !== null && (
           <div className="result__undo">

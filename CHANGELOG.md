@@ -9,6 +9,8 @@ the versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
+- The result screen shows a card per player with a bar split into face
+  and combination points, and the number of burned categories.
 - The Android launch splash is the brand navy instead of the light
   theme's cream, which flashed before the app in the dark theme.
 - The page background matches the theme from the first frame, before the

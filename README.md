@@ -22,7 +22,8 @@ Leia isto em [português (Brasil)](README.pt-BR.md).
 - "Queimar jogada" (burn a category with zero), shown differently from an
   empty category.
 - Turn and round control, undo (as many moves back as you like, even after
-  the game ends), final ranking with ties.
+  the game ends), final ranking with ties, and a bar per player showing
+  how much of the total came from faces and how much from combinations.
 - The full score sheet: players as rows on tablets and computers,
   transposed on phones.
 - The rules, in the app, with the point values the app actually uses, and
@@ -55,7 +56,7 @@ dice, confirm) and the final ranking.
 
 | Setup | Game | Result |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/setup-mobile.png" width="240" alt="Setup screen: game mode and players in turn order"> | <img src="docs/screenshots/game-mobile.png" width="240" alt="Game screen on a phone: current player, category F6 and 3 dice selected, confirm button"> | <img src="docs/screenshots/result-mobile.png" width="240" alt="Result screen: ranking and the full score sheet"> |
+| <img src="docs/screenshots/setup-mobile.png" width="240" alt="Setup screen: game mode and players in turn order"> | <img src="docs/screenshots/game-mobile.png" width="240" alt="Game screen on a phone: current player, category F6 and 3 dice selected, confirm button"> | <img src="docs/screenshots/result-mobile.png" width="240" alt="Result screen: a card per player with a bar split into face and combination points"> |
 
 On a tablet or computer, the full sheet sits next to the move panel:
 
