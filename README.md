@@ -92,7 +92,8 @@ make help      # every target
 The game rules live in `src/domain/` as plain TypeScript, independent of
 React and fully unit-tested; point values are configured in
 `src/domain/rules.ts`. See [AGENTS.md](AGENTS.md) for the architecture,
-invariants and design decisions.
+invariants and design decisions, and [docs/architecture/](docs/architecture/)
+for the architecture decision records (ADRs).
 
 `make dev` also listens on your local network (Vite prints the address), so
 you can try a change on a phone on the same Wi-Fi.

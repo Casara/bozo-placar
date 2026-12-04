@@ -89,6 +89,19 @@ This is the counterpart of `go-arch-lint` in the Go projects.
 
 ## Decisions (and why)
 
+The larger decisions, with the options weighed and their consequences, are
+recorded as ADRs in [docs/architecture/](docs/architecture/):
+
+- [0001](docs/architecture/adr-0001-game-as-list-of-moves.md) a game is its list of moves
+- [0002](docs/architecture/adr-0002-no-backend-local-storage.md) no backend: localStorage
+- [0003](docs/architecture/adr-0003-sha256-repository.md) the Git repository uses SHA-256
+- [0004](docs/architecture/adr-0004-competition-ranking.md) ties: competition ranking (1, 1, 3)
+- [0005](docs/architecture/adr-0005-pointer-events-reordering.md) reordering with pointer events
+
+Write a new ADR (next number, same format) for a decision that had real
+alternatives or would be costly to reverse; smaller ones stay in the list
+below. ADRs are not edited to change a decision: a new one supersedes them.
+
 - **No library beyond React and the build tooling.** Each dev dependency
   has a reason: Vite (build), Vitest (tests, shares Vite's config),
   `vite-plugin-pwa` (generates the service worker and precache list from

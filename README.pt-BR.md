@@ -92,7 +92,9 @@ make help      # todos os alvos
 As regras do jogo ficam em `src/domain/`, em TypeScript puro, independente
 do React e coberto por testes; os valores de pontuação são configurados em
 `src/domain/rules.ts`. Veja o [AGENTS.md](AGENTS.md) (em inglês) para a
-arquitetura, as invariantes e as decisões de design.
+arquitetura, as invariantes e as decisões de design, e
+[docs/architecture/](docs/architecture/) para os registros de decisões de
+arquitetura (ADRs, em inglês).
 
 O `make dev` também fica acessível na rede local (o Vite mostra o
 endereço), para testar uma mudança no celular conectado ao mesmo Wi-Fi.
