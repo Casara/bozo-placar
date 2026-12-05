@@ -115,11 +115,15 @@ below. ADRs are not edited to change a decision: a new one supersedes them.
   support TypeScript 7. Lift the pin when it does, together with the
   matching `ignore` entry in `.github/dependabot.yml`. `@types/node` majors
   are ignored there too: they follow the Node version in `.tool-versions`.
-- **Known `npm audit` findings are build-time only**: `glob`/`minimatch`
-  under `vite-plugin-pwa → workbox-build`, which only read this project's
-  own build output. Nothing from that chain ships in `dist/`. The "fix"
-  npm suggests is a downgrade to `vite-plugin-pwa` 1.x; wait for a
-  `workbox-build` release instead.
+- **`glob` is overridden under `workbox-build`** (`overrides` in
+  `package.json`). `vite-plugin-pwa → workbox-build` asks for `glob` 11,
+  which (with its `minimatch`) has moderate advisories that are only fixed
+  from `glob` 14.0.6; Dependabot cannot update past the range, and the fix
+  npm suggests is a downgrade to `vite-plugin-pwa` 1.x. `workbox-build`
+  only calls `globSync`, whose API is the same in `glob` 14, and the
+  service worker's precache list was checked to be identical. It is
+  build-time code either way: nothing from that chain ships in `dist/`.
+  Remove the override once `workbox-build` accepts `glob` 14 or later.
 - **Drag-and-drop uses pointer events**, not the HTML5 drag-and-drop API,
   which does not fire on touch screens. The up/down buttons and arrow keys
   on the handle are the accessible alternative.

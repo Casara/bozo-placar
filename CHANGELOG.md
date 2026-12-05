@@ -44,6 +44,12 @@ the versioning follows [Semantic Versioning](https://semver.org/).
 - The rules dialog showed a second scrollbar around its content: the
   dialog's border made it 2px shorter than what it held.
 
+### Security
+
+- `glob` 14 under `workbox-build`, through an npm override, so the build
+  no longer pulls the `glob` 11 and `minimatch` 10 with moderate
+  advisories. Build-time only: nothing from them reached the site.
+
 ## [0.1.0] - 2026-12-04
 
 Initial version.
