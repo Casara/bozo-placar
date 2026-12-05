@@ -1078,7 +1078,9 @@ button:disabled {
 
 .dialog {
   width: min(92vw, 480px);
-  max-height: 88dvh;
+  /* No max-height here: .dialog__inner sets it. Both at 88dvh, the dialog's
+     own 1px border made it 2px too short, and it showed a second scrollbar
+     around the body's. */
   padding: 0;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
