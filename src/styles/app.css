@@ -90,6 +90,22 @@ button:disabled {
   flex-direction: column;
 }
 
+/* The screen takes the free height, so the footer sits at the bottom. */
+#main {
+  flex: 1;
+}
+
+.app-footer {
+  padding: 4px 16px calc(16px + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.app-footer a {
+  color: inherit;
+}
+
 .app-header {
   position: sticky;
   top: 0;

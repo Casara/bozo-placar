@@ -21,6 +21,7 @@ import {
 } from '../storage/persistence.ts';
 import { browserStore } from '../storage/store.ts';
 import { AppHeader } from './components/AppHeader.tsx';
+import { AppFooter } from './components/AppFooter.tsx';
 import { ConfirmDialog } from './components/Dialog.tsx';
 import { TrashIcon } from './components/Icons.tsx';
 import { RulesDialog } from './components/RulesDialog.tsx';
@@ -179,6 +180,7 @@ export function App() {
         )}
       </AppHeader>
       <div id="main">{screen}</div>
+      <AppFooter />
 
       <ToastRegion toast={toast} />
       <RulesDialog open={rulesOpen} onClose={() => setRulesOpen(false)} />

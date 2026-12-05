@@ -274,25 +274,35 @@ const HEADER_SETUP = [['Share', 'Compartilhar'], ['Book', 'Regras'], ['Sun', 'Cl
 const HEADER_GAME = [['Share', 'Compartilhar'], ['Trash', 'Descartar'], ['Book', 'Regras'], ['Sun', 'Claro']];
 
 /** A full screen; the height hugs the content, as the page scrolls. */
-function screen(name, { desktop = false, actions = HEADER_SETUP, body, bodyProps = {} }) {
+const footerNote = () =>
+  column('Rodapé', [text('© 2026 Rodrigo Casara · Código aberto (licença MIT)', 13, 400, 'text-muted', { sizingH: 'fill', textAlign: 'center' })], { padding: [4, 16, 16, 16] });
+
+function screen(name, { desktop = false, actions = HEADER_SETUP, body, bodyProps = {}, footer = !desktop }) {
+  const page = [
+    header(desktop, actions),
+    frame('Conteúdo', body, {
+      layout: desktop ? 'horizontal' : 'vertical',
+      gap: 16,
+      padding: desktop ? [16, 56, 24, 56] : [16, 12, 24, 12],
+      sizingH: 'fill',
+      sizingV: desktop ? 'fill' : 'hug',
+      crossAlign: 'min',
+      ...bodyProps,
+    }),
+  ];
   return {
     type: 'frame',
     name,
     width: desktop ? 1366 : 390,
     height: desktop ? 820 : 844,
-    props: { fill: v('bg'), layout: 'vertical', sizingV: desktop ? 'fixed' : 'hug', minHeight: desktop ? null : 844, clip: true },
-    children: [
-      header(desktop, actions),
-      frame('Conteúdo', body, {
-        layout: desktop ? 'horizontal' : 'vertical',
-        gap: 16,
-        padding: desktop ? [16, 56, 24, 56] : [16, 12, 24, 12],
-        sizingH: 'fill',
-        sizingV: desktop ? 'fill' : 'hug',
-        crossAlign: 'min',
-        ...bodyProps,
-      }),
-    ],
+    props: { fill: v('bg'), layout: 'vertical', sizingV: desktop ? 'fixed' : 'hug', minHeight: desktop ? null : 844, clip: true, mainAlign: desktop ? 'min' : 'spaceBetween' },
+    // The footer (AppFooter.tsx) sits at the bottom when the page is short
+    // (spaceBetween, as flex: 1 on #main). The phone frames show the whole
+    // page, so they always end with it; the desktop frames are one window
+    // high and show it only where the page fits (`footer`).
+    children: desktop
+      ? [...page, ...(footer ? [footerNote()] : [])]
+      : [column('Página', page), footerNote()],
   };
 }
 
@@ -518,6 +528,7 @@ function gameScreen(desktop) {
   }
   return screen('Partida · desktop', {
     desktop: true,
+    footer: true,
     actions: HEADER_GAME,
     body: [
       column('Principal', [progress(midGame, true), row('Lado a lado', [scoreTable(midGame, { wide: true, current: who }), movePanel(midGame, true)], { gap: 16, crossAlign: 'min' })], { gap: 16 }),

@@ -21,6 +21,7 @@ the versioning follows [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- A footer with the author and the license, linking to the source code.
 - A share button in the header sends the app's link, and "Compartilhar
   resultado" on the result screen sends the final ranking as text, through
   the system share sheet (WhatsApp, Telegram, e-mail...). Where there is
@@ -37,6 +38,11 @@ the versioning follows [Semantic Versioning](https://semver.org/).
   browser's install dialog where it supports one (Chrome, Edge), and
   instructions on iPhone and iPad, where Safari never asks. Hidden once
   installed.
+
+### Fixed
+
+- The rules dialog showed a second scrollbar around its content: the
+  dialog's border made it 2px shorter than what it held.
 
 ## [0.1.0] - 2026-12-04
 
